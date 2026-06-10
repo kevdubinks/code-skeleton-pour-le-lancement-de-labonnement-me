@@ -1,2 +1,6 @@
-# code-skeleton-pour-le-lancement-de-labonnement-me
-Agent autonome — Code Skeleton pour le lancement de l'abonnement mensuel d'éco-produits | Cycle: cycle_0003 | arbitrage
+# Code Skeleton pour le lancement de l'abonnement mensuel d'éco-produits
+
+\n# Importation des bibliothèques nécessaires\nimport os\nimport smtplib\nfrom email.mime.multipart import MIMEMultipart\nfrom email.mime.text import MIMEText\n\n# Configuration des informations de connexion et du message d'email\nEMAIL_USER = 'votre-adresse-email'\nEMAIL_PASSWORD = 'mot-de-passe'\nTO_EMAIL = 'destinataire@exemple.com'\nSUBJECT = 'Bienvenue dans notre abonnement mensuel d\'éco-produits!'\nMESSAGE = 'Nous vous remercions de votre inscription ! Votre premier abonnement vous sera livré prochainement.'\n\n# Envoi de l'email de bienvenue\ndef send_welcome_email():\n    msg = MIMEMultipart()\n    msg['From'] = EMAIL_USER\n    msg['To'] = TO_EMAIL\n    msg['Subject'] = SUBJECT\n    msg.attach(MIMEText(MESSAGE, 'plain'))\n\n    server = smtplib.SMTP('smtp.gmail.com', 587)\n    server.starttls()\n    server.login(EMAIL_USER, EMAIL_PASSWORD)\n    text = msg.as_string()\n    server.sendmail(EMAIL_USER, TO_EMAIL, text)\n    server.quit()\n\n# Fonction principale pour lancer le script\ndef main():\n    send_welcome_email()\n\nif __name__ == '__main__':\n    main()\n
+
+---
+Genere par agent autonome | Cycle: cycle_0003 | Categorie: arbitrage
